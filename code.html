@@ -1,0 +1,162 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>MinhNhat.Art - The Nocturnal Curator</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Inter:wght@300;400;500&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "outline": "#8d9197",
+                        "surface-variant": "#1f374a",
+                        "surface-container": "#072134",
+                        "on-secondary": "#233143",
+                        "on-surface": "#cde5fe",
+                        "background": "#001525",
+                        "on-secondary-fixed": "#0d1c2d",
+                        "secondary": "#b9c8de",
+                        "on-primary-fixed-variant": "#454747",
+                        "on-tertiary": "#49281a",
+                        "on-secondary-container": "#a7b6cc",
+                        "on-tertiary-container": "#a57665",
+                        "surface-container-high": "#142c3f",
+                        "tertiary": "#f1baa6",
+                        "tertiary-fixed-dim": "#f1baa6",
+                        "on-primary": "#2f3131",
+                        "error": "#ffb4ab",
+                        "inverse-primary": "#5d5f5f",
+                        "on-primary-container": "#808182",
+                        "primary-fixed-dim": "#c6c6c7",
+                        "primary-fixed": "#e2e2e2",
+                        "on-tertiary-fixed-variant": "#633d2e",
+                        "on-error": "#690005",
+                        "inverse-on-surface": "#1b3345",
+                        "surface-container-low": "#031d30",
+                        "on-primary-fixed": "#1a1c1c",
+                        "surface-tint": "#c6c6c7",
+                        "primary-container": "#161919",
+                        "outline-variant": "#43474c",
+                        "secondary-fixed-dim": "#b9c8de",
+                        "secondary-container": "#39485a",
+                        "on-surface-variant": "#c3c7cd",
+                        "on-error-container": "#ffdad6",
+                        "surface": "#001525",
+                        "primary": "#c6c6c7",
+                        "on-secondary-fixed-variant": "#39485a",
+                        "inverse-surface": "#cde5fe",
+                        "surface-container-highest": "#1f374a",
+                        "error-container": "#93000a",
+                        "tertiary-container": "#2c1005",
+                        "on-tertiary-fixed": "#301307",
+                        "tertiary-fixed": "#ffdbce",
+                        "surface-container-lowest": "#000f1d",
+                        "on-background": "#cde5fe",
+                        "surface-dim": "#001525",
+                        "surface-bright": "#243b4f",
+                        "secondary-fixed": "#d4e4fa"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    fontFamily: {
+                        "headline": ["Instrument Serif", "serif"],
+                        "body": ["Inter", "sans-serif"],
+                        "label": ["Inter", "sans-serif"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .liquid-glass {
+            background: linear-gradient(135deg, rgba(198, 198, 199, 0.2), rgba(185, 200, 222, 0.1));
+            backdrop-filter: blur(12px);
+            border: 0.5px solid rgba(226, 226, 226, 0.2);
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.1), 0 4px 24px rgba(0,0,0,0.2);
+            transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .liquid-glass:hover {
+            backdrop-filter: blur(24px);
+            background: linear-gradient(135deg, rgba(198, 198, 199, 0.3), rgba(185, 200, 222, 0.15));
+        }
+        .text-gradient {
+            background: linear-gradient(45deg, #c6c6c7, #b9c8de);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .fade-and-rise {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeRise 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        .delay-100 { animation-delay: 100ms; }
+        .delay-300 { animation-delay: 300ms; }
+        .delay-500 { animation-delay: 500ms; }
+        @keyframes fadeRise {
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Custom scrollbar to match theme */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #001525; }
+        ::-webkit-scrollbar-thumb { background: #1f374a; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #39485a; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body overflow-x-hidden min-h-screen relative selection:bg-surface-variant selection:text-white">
+<!-- Background Video -->
+<div class="fixed inset-0 z-[-1] pointer-events-none w-full h-full">
+<video autoplay="" class="object-cover w-full h-full opacity-60" loop="" muted="" playsinline="">
+<source src="https://imagine-public.x.ai/imagine-public/share-videos/b0b3d2aa-2ae7-4a97-a28d-7477be0b8dd2.mp4" type="video/mp4">
+</video>
+<!-- Overlay to ensure text readability -->
+<div class="absolute inset-0 bg-gradient-to-b from-surface/40 via-surface/60 to-surface pointer-events-none"></div>
+</div>
+<!-- TopNavBar -->
+<nav class="docked full-width top-0 sticky z-50 bg-slate-950/40 dark:bg-[#001525]/40 backdrop-blur-2xl tonal-shift-no-border flat-no-shadows flex justify-between items-center px-10 py-6 w-full text-slate-200 dark:text-[#c6c6c7] font-['Instrument_Serif'] text-lg tracking-tight selection:bg-slate-500">
+<div class="font-['Instrument_Serif'] italic text-2xl text-slate-50 dark:text-white tracking-tighter" style="">MinhNhat.Art®
+        </div>
+<div class="hidden md:flex gap-8 items-center">
+<a class="text-slate-50 dark:text-white border-b border-slate-100/20 pb-1 hover:text-white hover:backdrop-blur-3xl transition-all duration-400 ease-in-out scale-95 duration-200 ease-out" href="#" style="">Home</a>
+<a class="text-slate-400 dark:text-[#c3c7cd] font-['Inter'] text-sm uppercase tracking-widest hover:text-white hover:backdrop-blur-3xl transition-all duration-400 ease-in-out scale-95 duration-200 ease-out" href="#" style="">live set&nbsp;</a>
+<a class="text-slate-400 dark:text-[#c3c7cd] font-['Inter'] text-sm uppercase tracking-widest hover:text-white hover:backdrop-blur-3xl transition-all duration-400 ease-in-out scale-95 duration-200 ease-out" href="#" style="">About</a>
+<a class="text-slate-400 dark:text-[#c3c7cd] font-['Inter'] text-sm uppercase tracking-widest hover:text-white hover:backdrop-blur-3xl transition-all duration-400 ease-in-out scale-95 duration-200 ease-out" href="#" style="">My Team&nbsp;</a>
+<a class="text-slate-400 dark:text-[#c3c7cd] font-['Inter'] text-sm uppercase tracking-widest hover:text-white hover:backdrop-blur-3xl transition-all duration-400 ease-in-out scale-95 duration-200 ease-out" href="#" style="">my app&nbsp;</a>
+</div>
+<button class="liquid-glass text-white px-6 py-2 rounded-full font-body text-sm tracking-wide hover:scale-95 transition-transform duration-200" style=""><br></button>
+</nav>
+<!-- Main Hero Content -->
+<main class="relative z-10 flex flex-col items-center justify-center min-h-[819px] px-6 md:px-24 text-center">
+<h1 class="font-headline text-5xl md:text-8xl lg:text-[120px] leading-none tracking-tight mb-8 fade-and-rise text-white" style="">
+<em class="text-on-surface-variant not-italic font-light">Good Music</em>
+<br>Make <span class="italic font-light" style="">Us Happy</span>
+</h1>
+<p class="font-body text-on-surface-variant text-lg md:text-xl max-w-2xl font-light leading-relaxed mb-12 fade-and-rise delay-300" style="">Let me show you a kind of energy you’ve never felt before.</p>
+<div class="flex flex-col sm:flex-row gap-6 fade-and-rise delay-500">
+<button class="liquid-glass px-8 py-4 rounded-full font-body text-sm tracking-widest uppercase text-white flex items-center gap-3 group" style="">
+<span class="material-symbols-outlined text-[20px] group-hover:scale-110 transition-transform" style="">play_circle</span>
+                Listen my Music
+            </button>
+<button class="liquid-glass px-8 py-4 rounded-full font-body text-sm tracking-widest uppercase text-white flex items-center gap-3 group" style="">
+<span class="material-symbols-outlined text-[20px] group-hover:scale-110 transition-transform" style="">arrow_outward</span>
+                Work with me
+            </button>
+</div>
+</main>
+<!-- Footer -->
+<footer class="relative z-10 full-width py-12 px-10 bg-[#001525] dark:bg-[#001525] text-slate-400 dark:text-[#c3c7cd] font-['Inter'] text-[10px] tracking-widest uppercase tonal-shift-above-base no-elevation fade-and-rise flex flex-col md:flex-row justify-between items-center w-full border-t border-slate-800/10 delay-500">
+<p class="" style="">© 2024 djMinhNhat.Art.</p>
+<div class="flex gap-6 mt-4 md:mt-0">
+<a class="text-slate-500 hover:text-slate-100 transition-colors" href="#" style="">Privacy</a>
+<a class="text-slate-500 hover:text-slate-100 transition-colors" href="#" style="">Terms</a>
+<a class="text-slate-500 hover:text-slate-100 transition-colors" href="#" style="">Instagram</a>
+</div>
+</footer>
+</body></html>
